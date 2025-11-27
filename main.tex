@@ -35,6 +35,16 @@
 \usepackage{needspace} % for avoiding page brake right after the section title
 \usepackage{iftex} % check if engine is pdflatex, xetex or luatex
 
+\usepackage[
+    backend=biber, 
+    style=authoryear, % or 'numeric', 'ieee' depending on preference
+    sorting=ydnt, % Sorts by Year (Descending), Name, Title
+    maxbibnames=4,
+    minbibnames=4
+]{biblatex}
+\addbibresource{publications_selected.bib}
+\setlength{\bibhang}{10pt}
+    
 % Ensure that generate pdf is machine readable/ATS parsable:
 \ifPDFTeX
     \input{glyphtounicode}
@@ -117,25 +127,13 @@
 \newenvironment{twocolentry}[2][]{
     \onecolentry
     \def\secondColumn{#2}
-    \setcolumnwidth{\fill, 4.5 cm}
+    \setcolumnwidth{\fill, 3.5 cm}
     \begin{paracol}{2}
 }{
     \switchcolumn \raggedleft \secondColumn
     \end{paracol}
     \endonecolentry
 } % new environment for two column entries
-
-\newenvironment{threecolentry}[3][]{
-    \onecolentry
-    \def\thirdColumn{#3}
-    \setcolumnwidth{1 cm, \fill, 4.5 cm}
-    \begin{paracol}{3}
-    {\raggedright #2} \switchcolumn
-}{
-    \switchcolumn \raggedleft \thirdColumn
-    \end{paracol}
-    \endonecolentry
-} % new environment for three column entries
 
 \newenvironment{header}{
     \setlength{\topsep}{0pt}\par\kern\topsep\centering\color{primaryColor}\linespread{1.5}
@@ -196,59 +194,74 @@
 
     % \section{Introduction}
 
-        Machine learning researcher and engineer with experience in deep learning for speech, text, and vision.
+        Machine learning researcher with experience in deep learning for speech, text, and vision.
         I design, train and evaluate PyTorch models, publish reproducible research and build production-ready systems and open-source tools for low-latency inference and evaluation.
         I collaborate with interdisciplinary teams and communicate results clearly.
 
+    \section{Selected Publications}
+    
+    \nocite{*}
+    \printbibliography[heading=none]
+
     \section{Education}
 
-        \begin{threecolentry}{\textbf{PhD}}{May 2022 – Apr 2026}
-            \textbf{Speaker anonymization} @ TU Berlin
+        \begin{twocolentry}{May 2022 – Dec 2025}
+            \textbf{PhD in Engineering} @ TU Berlin
             \begin{highlights}
-                \item Doctoral research at the intersection of speech and privacy.
-                \item Work on speaker verification, text-to-speech and voice conversion.
-                \item First author of 7 publications at international conferences.  50+ citations.
-            \end{highlights}
-        \end{threecolentry}
-
-        \begin{threecolentry}{\textbf{MS}}{Oct 2019 – Mar 2022}
-            \textbf{Computer Science} @ TU Berlin
-            \begin{highlights}
-                \item Courses: machine learning, deep learning, databases, algorithms.
-                \item Thesis: Subject indexing for institutional repositories.
-            \end{highlights}
-        \end{threecolentry}
-
-        \begin{threecolentry}{\textbf{BS}}{Oct 2015 – Oct 2019}
-            \textbf{Computational Engineering Science} @ TU Berlin
-            \begin{highlights}
-                \item Courses: physics, math, electrical engineering and computer-oriented math.
-                \item Thesis: Evaluating FaaS as a data import agent.
-            \end{highlights}
-        \end{threecolentry}
-    
-    \section{Experience}
-   
-        \begin{twocolentry}{May 2022 – Apr 2026}
-            \textbf{DFKI \& TU Berlin}, Researcher
-            \begin{highlights}
-                \item Developed and published a voice anonymizer based on WavLM, which anonymizes timbre, expressiveness and durations (\href{https://carlosfranzreb.github.io/private-knnvc}{Blog post}).
-                \item Improved the privacy evaluation, proposing new data and a new training approach.
-                % \item Conducted and published a subjective evaluation of an audiovisual anonymizer.
-                \item Improved the accent robustness of speech recognizers with adversarial learning.
-                \item Participated in teaching and supervised 8 student's theses (3 published).
-                \item Coordinated research projects across interdisciplinary consortia.
+                \item Title: \textit{Evaluating and Understanding Speaker Anonymization}
+                \item Advisor: Sebastian Möller
+                \item Doctoral research at the intersection of speech and privacy using deep learning.
+                \item First author of 7 publications at international conferences.
+                \item Work on speaker verification, text-to-speech (TTS) and voice conversion.
+                \item Developed and published a \href{https://carlosfranzreb.github.io/private-knnvc}{voice anonymizer based on WavLM}, which anonymizes timbre, expressiveness and phone durations. Timbre is anonymized by replacing the speaker's WavLM features with the features of a target speaker. Expressiveness is constrained by clustering the target speaker's features for each phone. New durations are predicted with a convolutional network I adapted from a TTS pipeline.
+                \item Proposed new data for the privacy evaluation. I found that the dataset was leaking speaker identity in an unwanted manner, and proposed a dataset that avoids this. The new dataset is also spontaneous and comprises more diverse speakers.
+                \item Proposed a \href{https://arxiv.org/abs/2508.09803}{new training regime for the speaker recognizer}, where information about the target speaker is removed with adversarial learning.
+                \item Conducted a \href{https://www.isca-archive.org/spsc_2024/franzreb24_spsc.pdf}{subjective evaluation of an audiovisual anonymizer}.
             \end{highlights}
         \end{twocolentry}
 
-        \vspace{0.1 cm}
+        \begin{twocolentry}{Oct 2019 – Mar 2022}
+            \textbf{MS Computer Science} @ TU Berlin
+            \begin{highlights}
+                \item Courses: machine learning, deep learning, databases, algorithms.
+                \item Thesis: \textit{Subject Indexing for Institutional Repositories}. I \href{https://carlosfranzreb.github.io/private-knnvc}{scraped data from OpenAlex} and trained two models that assigned subjects to publications based on their titles and abstracts. One model was based on \href{https://carlosfranzreb.github.io/private-knnvc}{my own implementation of word2vec}, and the other was a \href{https://github.com/uni-carlosfranzreb/thesis_classifier}{convolutional network} that achieved 80\% accuracy.
+                \item Implemented a paper for 3D protein structure prediction with LSTMs.
+                \item Developed a mini database from scratch in Java.
+            \end{highlights}
+        \end{twocolentry}
 
-        \begin{twocolentry}{June 2020 – May 2022}
+        \newpage
+
+        \begin{twocolentry}{Oct 2015 – Oct 2019}
+            \textbf{BS Computational Engineering Science} @ TU Berlin
+            \begin{highlights}
+                \item Courses: physics, math, electrical engineering and computer-oriented math.
+                \item Thesis: \textit{Evaluating FaaS as a Data Import Agent}. I investigated the conditions under which Lambda (the serverless approach from AWS) outperformed an EC2 instance. Lambda scales much better, but its cold starts can be an issue.
+            \end{highlights}
+        \end{twocolentry}
+    
+    \section{Experience}
+   
+        \begin{twocolentry}{May 2022 – Now}
+            \textbf{DFKI}, Researcher
+            \begin{highlights}
+                \item Trained neural networks for several tasks on multi-GPU settings in an HPC.
+                \item Improved the accent robustness of transformer-based speech recognizers with adversarial learning, for English and \href{https://pub.dega-akustik.de/DAGA_2023/data/articles/000561.pdf}{German}.
+                \item Participated in teaching and supervised 8 student's theses (3 published).
+                \item Coordinated research projects across interdisciplinary consortia.
+                \item Organized our research group's colloquium, and several events for PhD students.
+                \item Helped colleagues on their projects and research, including \href{https://www.isca-archive.org/spsc_2022/khamsehashari22_spsc.pdf}{speaker verification}, \href{https://www.isca-archive.org/interspeech_2025/das25_interspeech.pdf}{deep fake detection} and \href{https://link.springer.com/chapter/10.1007/978-3-031-84457-7_23}{emotion recognition}.
+            \end{highlights}
+        \end{twocolentry}
+
+        \vspace{0.1cm}
+
+        \begin{twocolentry}{Jun 2020 – May 2022}
             \textbf{Fraunhofer FOKUS}, Research assistant
             \begin{highlights}
-                \item Researched misinformation spread with sociologists (\href{https://github.com/carlosfranzreb/ego_tweetwork}{GitHub repository}).
+                \item Researched \href{https://github.com/carlosfranzreb/ego_tweetwork}{misinformation spread with sociologists}. I scraped tweets related to a false claim and implemented an interactive plot with d3.js to perform social network analysis.
                 \item Developed a data harvester with Vert.x (asynchronous programming in Java).
-                \item Researched knowledge graph embeddings and subject indexing.
+                \item Researched knowledge graph embeddings and developed a \href{https://www.researchgate.net/profile/Le-Tuan-Anh/publication/362727453_Towards_Building_Live_Open_Scientific_Knowledge_Graphs/links/6332c587694dbe4bf4c645f6/Towards-Building-Live-Open-Scientific-Knowledge-Graphs.pdf}{live knowledge graph} with asynchronous data harvesters using Kafka.
             \end{highlights}
         \end{twocolentry}
 
@@ -268,7 +281,10 @@
             \textbf{Speaker Anonymization Evaluation (SpAnE)}
             \begin{highlights}
                 \item Python framework for inference and evaluation of voice anonymizers.
-                \item SOTA privacy evaluation, and utility evaluation with pre-trained models.
+                \item SOTA privacy evaluation, and utility evaluation with pre-trained models for speech recognition (ASR), emotion recognition (SER), naturalness estimation (MOS), and inference speed measurements.
+                \item 8 SOTA anonymizers can be run out of the box, including my own.
+                \item Modular design to enable developers to create new anonymizers and evaluations.
+                \item Continuous integration (CI) pipeline with GitHub Actions.
             \end{highlights}
         \end{twocolentry}
 
@@ -277,8 +293,9 @@
         \begin{twocolentry}{\href{https://github.com/carlosfranzreb/ravas}{github/ravas}}
             \textbf{Real-time Audiovisual Anonymization System (RAVAS)}
             \begin{highlights}
-                \item Designed for video-calls (0.1s latency). It's easy to install and features a GUI.
-                \item Runs locally, with a multi-threaded and sync-preserving architecture.
+                \item Audio and video are anonymized in real time and offered as virtual devices, to be used in teleconferencing apps like MS Teams or Zoom.
+                \item Achieves a latency of 0.1s on my Macbook M1 pro, running locally.
+                \item Runs locally, with a multithreaded and sync-preserving architecture.
                 \item Features a voice anonymizer I created, based on the Mimi neural audio codec.
             \end{highlights}
         \end{twocolentry}
@@ -288,7 +305,9 @@
         \begin{twocolentry}{\href{https://github.com/carlosfranzreb/myclimbz}{github/myclimbz}}
             \textbf{myclimbz}, Flask web app for logging climbs
             \begin{highlights}
-                \item Videos can be clipped on-device, assisted by a temporal transformer trained on my own climbing videos. ViT fine-tuned with LoRA is used for feature extraction.
+                \item CRUD app to keep track of your climbing sessions.
+                \item Videos can be clipped on-device, assisted by a temporal transformer trained on my own climbing videos. Features are extracted with EfficientNet, a convolutional network that outperforms the Vision Transformer (ViT) for this task.
+                \item I trained a BERT model with synthetic data from ChatGPT to recognized entities related to climbing (name of the route, height, etc.). Together with Whisper ASR, it can be used for entering data in the app through voice.
             \end{highlights}
         \end{twocolentry}
 
