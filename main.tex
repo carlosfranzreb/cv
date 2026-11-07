@@ -54,6 +54,14 @@
     \usepackage{lmodern}
 \fi
 
+% Do not print raw URLs in bibliography
+\ExecuteBibliographyOptions{url=false} 
+\newbibmacro{string+url}[1]{%
+  \iffieldundef{url}{#1}{\href{\thefield{url}}{#1}}}
+\DeclareFieldFormat{title}{\usebibmacro{string+url}{\mkbibemph{#1}}}
+\DeclareFieldFormat[article,incollection,inproceedings]{title}%
+  {\usebibmacro{string+url}{\mkbibquote{#1}}}
+
 \usepackage[default, type1]{sourcesanspro} 
 
 % Some settings:
@@ -147,7 +155,7 @@
         \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
         \LenToUnit{\paperheight-1.0 cm}
     ){\vtop{{\null}\makebox[0pt][c]{
-        \small\color{gray}\textit{Last updated in February 2026}\hspace{\widthof{Last updated in February 2026}}
+        \small\color{gray}\textit{Last updated in November 2026}\hspace{\widthof{Last updated in November 2026}}
     }}}%
   }%
 }%
@@ -169,7 +177,7 @@
     \placelastupdatedtext
     \begin{header}
         \fontsize{30 pt}{30 pt}
-        \textbf{Carlos Franzreb}
+        \textbf{Carlos Franzreb (PhD)}
 
         \vspace{0.3 cm}
 
@@ -193,17 +201,59 @@
 
     % \section{Introduction}
 
-        Machine learning researcher with experience in deep learning for speech, text, and vision.
+        Deep learning researcher with experience in voice conversion, speaker verification and vocal biomarkers.
         I design, train and evaluate PyTorch models, publish reproducible research and build production-ready systems and open-source tools for low-latency inference and evaluation.
         I collaborate with interdisciplinary teams and communicate results clearly.
 
         \smallskip
         \textbf{Languages: } I am fluent in Spanish, German and English.
 
-    \section{Selected Publications}
-    
-    \nocite{*}
-    \printbibliography[heading=none]
+    \section{Experience}
+
+        \begin{twocolentry}{April 2026 – Now}
+            \textbf{Noah Labs}, Senior ML Researcher
+            \begin{highlights}
+                \item R\&D for detecting decompensation from the voice using acoustic and deep-learning features to develop vocal biomarkers.
+                \item Leading our research of \href{https://www.escardio.org/news/press/press-releases/from-smartphone-stethoscopes-to-voice-detected-heart-failure-innovations-take/}{the VAPP-HF dataset}, showing how the voice captures the same signal as implantable devices.
+                \item Designed and developed Vox-ML, the API that serves our remote patient monitoring models and tracks all the relevant information.
+            \end{highlights}
+        \end{twocolentry}
+
+        \vspace{0.1cm}
+   
+        \begin{twocolentry}{May 2022 – April 2026}
+            \textbf{German Research Center for AI (DFKI)}, PhD Researcher
+            \begin{highlights}
+                \item Doctoral research at the intersection of speech and privacy using deep learning.
+                \item Improved the accent robustness of transformer-based speech recognizers with adversarial learning, for English and \href{https://pub.dega-akustik.de/DAGA_2023/data/articles/000561.pdf}{German}.
+                \item Trained neural networks on multi-GPU settings in an HPC.
+                \item Participated in teaching and supervised 8 student's theses (3 published).
+                \item Coordinated research projects across interdisciplinary consortia.
+                \item Collaborated with other researchers from DFKI and other institutions on \href{https://www.isca-archive.org/spsc_2022/khamsehashari22_spsc.pdf}{speaker verification}, \href{https://www.isca-archive.org/interspeech_2025/das25_interspeech.pdf}{deep fake detection} and \href{https://link.springer.com/chapter/10.1007/978-3-031-84457-7_23}{emotion recognition}.
+                \item Organized our research group's colloquium, and several events for PhD students.
+            \end{highlights}
+        \end{twocolentry}
+
+        \vspace{0.1cm}
+
+        \begin{twocolentry}{Jun 2020 – May 2022}
+            \textbf{Fraunhofer FOKUS}, Research assistant
+            \begin{highlights}
+                \item Researched \href{https://github.com/carlosfranzreb/ego_tweetwork}{misinformation spread with sociologists}. I scraped tweets related to a false claim and implemented an interactive plot with d3.js to perform social network analysis.
+                \item Developed a data harvester with Vert.x (asynchronous programming in Java).
+                \item Researched knowledge graph embeddings and developed a \href{https://www.researchgate.net/profile/Le-Tuan-Anh/publication/362727453_Towards_Building_Live_Open_Scientific_Knowledge_Graphs/links/6332c587694dbe4bf4c645f6/Towards-Building-Live-Open-Scientific-Knowledge-Graphs.pdf}{live knowledge graph (published)} with asynchronous data harvesters using Kafka.
+            \end{highlights}
+        \end{twocolentry}
+
+        \vspace{0.1 cm}
+
+        \begin{twocolentry}{May 2019 – May 2020}
+            \textbf{CLAAS 365FarmNet}, Business developer
+            \begin{highlights}
+                \item Visualized the user journey in the company's software, identifying weaknesses.
+                \item Developed a predictor for feature impact based on marketing personas.
+            \end{highlights}
+        \end{twocolentry}
 
     \section{Education}
 
@@ -211,12 +261,10 @@
             \textbf{PhD in Engineering} @ TU Berlin, advised by Sebastian Möller
             \begin{highlights}
                 \item Title: \textit{Evaluating and Understanding Speaker Anonymization}
-                \item Doctoral research at the intersection of speech and privacy using deep learning.
                 \item First author of 7 publications at international conferences.
                 \item Work on speaker verification, text-to-speech (TTS) and voice conversion.
-                \item Developed and published a \href{https://carlosfranzreb.github.io/private-knnvc}{voice anonymizer based on WavLM}, which anonymizes timbre, expressiveness and phone durations. Timbre is anonymized by replacing the speaker's WavLM features with the features of a target speaker. Expressiveness is constrained by clustering the target speaker's features for each phone. New durations are predicted with a convolutional network I adapted from a TTS pipeline.
-                \item Proposed new data for the privacy evaluation. I found that the dataset was leaking speaker identity in an unwanted manner, and proposed a dataset that avoids this. The new dataset is also spontaneous and comprises more diverse speakers.
-                \item Proposed a \href{https://arxiv.org/abs/2508.09803}{new training regime for the speaker recognizer}, where information about the target speaker is removed with adversarial learning.
+                \item Developed and published a \href{https://carlosfranzreb.github.io/private-knnvc}{voice anonymizer based on WavLM}, which anonymizes timbre, expressiveness and phone durations, and showed that all three aspects can be otherwise leveraged to identify anonymized speakers.
+                \item Proposed \href{https://ieeexplore.ieee.org/document/11460623}{new datasets for the privacy evaluation} and a \href{https://ieeexplore.ieee.org/document/11464593}{new training regime for the speaker recognizer}, which leverages adversarial learning.
                 \item Conducted a \href{https://www.isca-archive.org/spsc_2024/franzreb24_spsc.pdf}{subjective evaluation of an audiovisual anonymizer}.
             \end{highlights}
         \end{twocolentry}
@@ -231,51 +279,19 @@
             \end{highlights}
         \end{twocolentry}
 
-        \newpage
-
         \begin{twocolentry}{Oct 2015 – Oct 2019}
             \textbf{BS Computational Engineering Science} @ TU Berlin
             \begin{highlights}
                 \item Courses: physics, math, electrical engineering and computer-oriented math.
-                \item Thesis: \textit{Evaluating FaaS as a Data Import Agent}. I investigated the conditions under which Lambda (the serverless approach from AWS) outperformed an EC2 instance. Lambda scales much better, but its cold starts can be an issue.
+                \item Thesis: \textit{Evaluating FaaS as a Data Import Agent}. I investigated the conditions under which Lambda (the serverless approach from AWS) outperformed an EC2 instance.
             \end{highlights}
         \end{twocolentry}
+
+    \section{Selected Publications}
     
-    \section{Experience}
-   
-        \begin{twocolentry}{May 2022 – Now}
-            \textbf{DFKI}, Researcher
-            \begin{highlights}
-                \item Trained neural networks for several tasks on multi-GPU settings in an HPC.
-                \item Improved the accent robustness of transformer-based speech recognizers with adversarial learning, for English and \href{https://pub.dega-akustik.de/DAGA_2023/data/articles/000561.pdf}{German}.
-                \item Participated in teaching and supervised 8 student's theses (3 published).
-                \item Coordinated research projects across interdisciplinary consortia.
-                \item Organized our research group's colloquium, and several events for PhD students.
-                \item Helped colleagues on their projects and research, including \href{https://www.isca-archive.org/spsc_2022/khamsehashari22_spsc.pdf}{speaker verification}, \href{https://www.isca-archive.org/interspeech_2025/das25_interspeech.pdf}{deep fake detection} and \href{https://link.springer.com/chapter/10.1007/978-3-031-84457-7_23}{emotion recognition}.
-            \end{highlights}
-        \end{twocolentry}
+    \nocite{*}
+    \printbibliography[heading=none]
 
-        \vspace{0.1cm}
-
-        \begin{twocolentry}{Jun 2020 – May 2022}
-            \textbf{Fraunhofer FOKUS}, Research assistant
-            \begin{highlights}
-                \item Researched \href{https://github.com/carlosfranzreb/ego_tweetwork}{misinformation spread with sociologists}. I scraped tweets related to a false claim and implemented an interactive plot with d3.js to perform social network analysis.
-                \item Developed a data harvester with Vert.x (asynchronous programming in Java).
-                \item Researched knowledge graph embeddings and developed a \href{https://www.researchgate.net/profile/Le-Tuan-Anh/publication/362727453_Towards_Building_Live_Open_Scientific_Knowledge_Graphs/links/6332c587694dbe4bf4c645f6/Towards-Building-Live-Open-Scientific-Knowledge-Graphs.pdf}{live knowledge graph} with asynchronous data harvesters using Kafka.
-            \end{highlights}
-        \end{twocolentry}
-
-        \vspace{0.1 cm}
-
-        \begin{twocolentry}{May 2019 – May 2020}
-            \textbf{CLAAS 365FarmNet}, Business developer
-            \begin{highlights}
-                \item Visualized the user journey in the company's software, identifying weaknesses.
-                \item Developed a predictor for feature impact based on marketing personas.
-            \end{highlights}
-        \end{twocolentry}
-    
     \section{Open-source projects}
 
         \begin{twocolentry}{\href{https://github.com/carlosfranzreb/spkanon_eval}{github/spane}}
@@ -284,8 +300,7 @@
                 \item Python framework for inference and evaluation of voice anonymizers.
                 \item SOTA privacy evaluation, and utility evaluation with pre-trained models for speech recognition (ASR), emotion recognition (SER), naturalness estimation (MOS), and inference speed measurements.
                 \item 8 SOTA anonymizers can be run out of the box, including my own.
-                \item Modular design to enable developers to create new anonymizers and evaluations.
-                \item Continuous integration (CI) pipeline with GitHub Actions.
+                \item Modular design and CI pipeline to facilitate its extension.
             \end{highlights}
         \end{twocolentry}
 
